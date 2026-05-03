@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overall_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>(Planogram_Compliance_Score__c * 0.4) + 
+(CASE(TEXT(SDD_Store_Cleanliness__c), 
+    &quot;Excellent&quot;, 25, 
+    &quot;Good&quot;, 20, 
+    &quot;Average&quot;, 15, 
+    &quot;Poor&quot;, 10, 
+    0) * 0.3) + 
+(CASE(TEXT(Inventory_Stock_Level__c), 
+    &quot;Well Stocked&quot;, 25, 
+    &quot;Adequate&quot;, 20, 
+    &quot;Low Stock&quot;, 10, 
+    &quot;Critical&quot;, 5, 
+    0) * 0.3)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Overall Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

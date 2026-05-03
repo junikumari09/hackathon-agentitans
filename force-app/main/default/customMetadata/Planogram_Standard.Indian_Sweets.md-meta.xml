@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Indian Sweets</label>
+    <protected>false</protected>
+    <values>
+        <field>AllSkus__c</field>
+        <value xsi:type="xsd:string">ABC-SW-001,ABC-SW-002,ABC-SW-003,ABC-SW-004</value>
+    </values>
+    <values>
+        <field>Category__c</field>
+        <value xsi:type="xsd:string">Indian Sweets</value>
+    </values>
+    <values>
+        <field>HeroSkus__c</field>
+        <value xsi:type="xsd:string">ABC-SW-001</value>
+    </values>
+    <values>
+        <field>MinComplianceScore__c</field>
+        <value xsi:type="xsd:double">90.0</value>
+    </values>
+    <values>
+        <field>ShelfLevel__c</field>
+        <value xsi:type="xsd:string">Level 3 (Eye Level)</value>
+    </values>
+    <values>
+        <field>TargetShelfSharePct__c</field>
+        <value xsi:type="xsd:double">40.0</value>
+    </values>
+</CustomMetadata>

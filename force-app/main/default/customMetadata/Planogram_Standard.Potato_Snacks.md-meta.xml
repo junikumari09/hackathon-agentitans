@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Potato Snacks</label>
+    <protected>false</protected>
+    <values>
+        <field>AllSkus__c</field>
+        <value xsi:type="xsd:string">ABC-PS-001,ABC-PS-002,ABC-PS-003,ABC-PS-004,ABC-ES-001</value>
+    </values>
+    <values>
+        <field>Category__c</field>
+        <value xsi:type="xsd:string">Potato Snacks</value>
+    </values>
+    <values>
+        <field>HeroSkus__c</field>
+        <value xsi:type="xsd:string">ABC-PS-001,ABC-PS-002</value>
+    </values>
+    <values>
+        <field>MinComplianceScore__c</field>
+        <value xsi:type="xsd:double">90.0</value>
+    </values>
+    <values>
+        <field>ShelfLevel__c</field>
+        <value xsi:type="xsd:string">Level 3 (Eye Level)</value>
+    </values>
+    <values>
+        <field>TargetShelfSharePct__c</field>
+        <value xsi:type="xsd:double">40.0</value>
+    </values>
+</CustomMetadata>

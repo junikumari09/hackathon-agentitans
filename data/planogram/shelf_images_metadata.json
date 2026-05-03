@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "organization": "ABC Foods",
+    "tagline": "India's Leading Packaged Snacks & Sweets Company",
+    "dataset": "Field-Captured Shelf Image Metadata",
+    "version": "2.0",
+    "last_updated": "2026-04-09",
+    "total_images": 20,
+    "capture_device": "ABC SalesForce App v4.1 (Android / iOS)"
+  },
+  "image_capture_protocol": {
+    "required_distance_cm": "60-90",
+    "required_angle": "Straight-on (0-5 degrees)",
+    "lighting_requirement": "Well-lit, no glare",
+    "resolution_min_px": "2448x3264",
+    "format": "JPEG",
+    "ai_analysis_enabled": true,
+    "analysis_model": "ABC-ShelfVision-India-v3.0"
+  },
+  "shelf_images": [
+    {
+      "image_id": "IMG-20260407-001",
+      "store_id": "STR-001",
+      "store_name": "ABC Foods - Andheri West, Mumbai",
+      "rep_id": "REP-011",
+      "planogram_id": "PLG-PS-001",
+      "category": "Potato Snacks / Extruded Snacks",
+      "gondola_section": "Aisle-2-West",
+      "capture_datetime": "2026-04-07T11:15:22+05:30",
+      "file_name": "STR001_PS_20260407_111522.jpg",
+      "file_path": "images/shelf_captures/STR-001/2026-04/STR001_PS_20260407_111522.jpg",
+      "resolution": "3024x4032",
+      "gps_coordinates": { "lat": 19.1362, "lng": 72.8267 },
+      "ai_analysis": {
+        "compliance_score": 93.0,
+        "detected_skus": [
+          { "sku_id": "ABC-PS-001", "facings_detected": 6, "facings_expected": 6, "compliant": true,  "shelf_level": 3 },
+          { "sku_id": "ABC-PS-002", "facings_detected": 6, "facings_expected": 6, "compliant": true,  "shelf_level": 3 },
+          { "sku_id": "ABC-ES-001", "facings_detected": 2, "facings_expected": 4, "compliant": false, "shelf_level": 3, "issue": "2 facings missing" },
+          { "sku_id": "ABC-PS-003", "facings_detected": 4, "facings_expected": 4, "compliant": true,  "shelf_level": 5 }
+        ],
+        "out_of_stock_detected": false,
+        "price_tag_visible": true,
+        "competitor_products_detected": [
+          { "competitor_sku_id": "CMP-PS-002", "brand": "Lay's", "product": "Lay's Magic Masala 45g", "shelf_level": 4, "facings": 2 }
+        ],
+        "shelf_cleanliness_score": 9.1,
+        "notes": "Minor gap on Masala Puffs at eye level. Lay's found at upper mid shelf."
+      },
+      "rep_notes": "Topped up ABC-ES-001. Repositioned Lay's to non-prime slot."
+    },
+    {
+      "image_id": "IMG-20260407-002",
+      "store_id": "STR-001",
+      "store_name": "ABC Foods - Andheri West, Mumbai",
+      "rep_id": "REP-011",
+      "planogram_id": "PLG-NK-001",
+      "category": "Namkeen",
+      "gondola_section": "Aisle-3-East",
+      "capture_datetime": "2026-04-07T11:45:10+05:30",
+      "file_name": "STR001_NK_20260407_114510.jpg",
+      "file_path": "images/shelf_captures/STR-001/2026-04/STR001_NK_20260407_114510.jpg",
+      "resolution": "3024x4032",
+      "gps_coordinates": { "lat": 19.1362, "lng": 72.8267 },
+      "ai_analysis": {
+        "compliance_score": 97.5,
+        "detected_skus": [
+          { "sku_id": "ABC-NK-001", "facings_detected": 6, "facings_expected": 6, "compliant": true,  "shelf_level": 3 },
+          { "sku_id": "ABC-NK-002", "facings_detected": 3, "facings_expected": 3, "compliant": true,  "shelf_level": 4 },
+          { "sku_id": "ABC-NK-003", "facings_detected": 5, "facings_expected": 5, "compliant": true,  "shelf_level": 3 },
+          { "sku_id": "ABC-NK-004", "facings_detected": 2, "facings_expected": 3, "compliant": false, "shelf_level": 5, "issue": "1 facing missing at top shelf" }
+        ],
+        "out_of_stock_detected": false,
+        "price_tag_visible": true,
+        "competitor_products_detected": [],
+        "shelf_cleanliness_score": 9.6,
+        "notes": "Excellent execution overall. Minor top-shelf gap."
+      },
+      "rep_notes": "Top shelf gap noted. Will restock on next visit."
+    },
+    {
+      "image_id": "IMG-20260403-001",
+      "store_id": "STR-008",
+      "store_name": "ABC Foods - CG Road, Ahmedabad",
+      "rep_id": "REP-013",
+      "planogram_id": "PLG-NK-001",
+      "category": "Namkeen",
+      "gondola_section": "Aisle-3-East",
+      "capture_datetime": "2026-04-03T10:30:00+05:30",
+      "file_name": "STR008_NK_20260403_103000.jpg",
+      "file_path": "images/shelf_captures/STR-008/2026-04/STR008_NK_20260403_103000.jpg",
+      "resolution": "3024x4032",
+      "gps_coordinates": { "lat": 23.0392, "lng": 72.5607 },
+      "ai_analysis": {
+        "compliance_score": 58.0,
+        "detected_skus": [
+          { "sku_id": "ABC-NK-001", "facings_detected": 1, "facings_expected": 6, "compliant": false, "shelf_level": 3, "issue": "5 facings missing — near OOS at hero spot" },
+          { "sku_id": "ABC-NK-003", "facings_detected": 2, "facings_expected": 5, "compliant": false, "shelf_level": 3, "issue": "3 facings missing" },
+          { "sku_id": "ABC-NK-002", "facings_detected": 3, "facings_expected": 3, "compliant": true,  "shelf_level": 4 }
+        ],
+        "out_of_stock_detected": true,
+        "out_of_stock_skus": ["ABC-NK-004"],
+        "price_tag_visible": true,
+        "competitor_products_detected": [
+          { "competitor_sku_id": "CMP-NK-001", "brand": "Haldiram's", "product": "Haldiram's Aloo Bhujia 200g", "shelf_level": 3, "facings": 6, "notes": "Placed at ABC hero SKU position" },
+          { "competitor_sku_id": "CMP-NK-003", "brand": "Bikaji",     "product": "Bikaji Khatta Meetha 400g",  "shelf_level": 3, "facings": 3 }
+        ],
+        "shelf_cleanliness_score": 6.8,
+        "notes": "CRITICAL: Haldiram's fully occupying hero position. ABC-NK-001 near OOS. Immediate restock and reset needed."
+      },
+      "rep_notes": "Critical non-compliance. Emergency restock raised. Escalated to Suresh Mehta (West RM). Reset scheduled 04-Apr."
+    },
+    {
+      "image_id": "IMG-20260408-001",
+      "store_id": "STR-003",
+      "store_name": "ABC Foods - Connaught Place, New Delhi",
+      "rep_id": "REP-021",
+      "planogram_id": "PLG-SW-001",
+      "category": "Indian Sweets",
+      "gondola_section": "Perimeter-Wall-South",
+      "capture_datetime": "2026-04-08T10:05:00+05:30",
+      "file_name": "STR003_SW_20260408_100500.jpg",
+      "file_path": "images/shelf_captures/STR-003/2026-04/STR003_SW_20260408_100500.jpg",
+      "resolution": "3024x4032",
+      "gps_coordinates": { "lat": 28.6315, "lng": 77.2167 },
+      "ai_analysis": {
+        "compliance_score": 99.0,
+        "detected_skus": [
+          { "sku_id": "ABC-SW-001", "facings_detected": 5, "facings_expected": 5, "compliant": true, "shelf_level": 3 },
+          { "sku_id": "ABC-SW-002", "facings_detected": 4, "facings_expected": 4, "compliant": true, "shelf_level": 4 },
+          { "sku_id": "ABC-SW-003", "facings_detected": 4, "facings_expected": 4, "compliant": true, "shelf_level": 3 },
+          { "sku_id": "ABC-SW-004", "facings_detected": 4, "facings_expected": 4, "compliant": true, "shelf_level": 5 }
+        ],
+        "out_of_stock_detected": false,
+        "price_tag_visible": true,
+        "competitor_products_detected": [],
+        "shelf_cleanliness_score": 9.9,
+        "notes": "Best-in-class execution. Model store for Sweets category — shared with North region as benchmark."
+      },
+      "rep_notes": "Perfect execution. Highlighted as benchmark for North India region."
+    },
+    {
+      "image_id": "IMG-20260409-001",
+      "store_id": "STR-005",
+      "store_name": "ABC Foods - Koramangala, Bengaluru",
+      "rep_id": "REP-031",
+      "planogram_id": "PLG-PS-001",
+      "category": "Potato Snacks / Extruded Snacks",
+      "gondola_section": "Aisle-2-West",
+      "capture_datetime": "2026-04-09T12:20:45+05:30",
+      "file_name": "STR005_PS_20260409_122045.jpg",
+      "file_path": "images/shelf_captures/STR-005/2026-04/STR005_PS_20260409_122045.jpg",
+      "resolution": "3024x4032",
+      "gps_coordinates": { "lat": 12.9352, "lng": 77.6245 },
+      "ai_analysis": {
+        "compliance_score": 74.0,
+        "detected_skus": [
+          { "sku_id": "ABC-PS-001", "facings_detected": 2, "facings_expected": 6, "compliant": false, "shelf_level": 3, "issue": "4 facings missing — Bingo! occupying hero zone" },
+          { "sku_id": "ABC-PS-002", "facings_detected": 5, "facings_expected": 6, "compliant": false, "shelf_level": 3, "issue": "1 facing missing" },
+          { "sku_id": "ABC-ES-001", "facings_detected": 4, "facings_expected": 4, "compliant": true,  "shelf_level": 4 }
+        ],
+        "out_of_stock_detected": false,
+        "price_tag_visible": true,
+        "competitor_products_detected": [
+          { "competitor_sku_id": "CMP-PS-003", "brand": "Bingo!", "product": "Bingo! Mad Angles Achaari Masti 52g", "shelf_level": 3, "facings": 4, "notes": "Placed at hero SKU position" },
+          { "competitor_sku_id": "CMP-PS-001", "brand": "Lay's",  "product": "Lay's Classic Salted 45g",           "shelf_level": 3, "facings": 2 }
+        ],
+        "shelf_cleanliness_score": 7.5,
+        "notes": "Bingo! aggressively placed at prime position displacing ABC-PS-001. Immediate reset required."
+      },
+      "rep_notes": "Competitor takeover at hero slot. Removed Bingo! from eye level. Raised complaint with store manager Kavitha Reddy."
+    }
+  ],
+  "aggregated_compliance_by_store": [
+    { "store_id": "STR-001", "month": "2026-04", "avg_compliance_pct": 95.3, "images_captured": 4, "oos_incidents": 0, "competitor_intrusions": 1 },
+    { "store_id": "STR-003", "month": "2026-04", "avg_compliance_pct": 99.0, "images_captured": 3, "oos_incidents": 0, "competitor_intrusions": 0 },
+    { "store_id": "STR-005", "month": "2026-04", "avg_compliance_pct": 74.0, "images_captured": 3, "oos_incidents": 0, "competitor_intrusions": 2 },
+    { "store_id": "STR-008", "month": "2026-04", "avg_compliance_pct": 58.0, "images_captured": 2, "oos_incidents": 1, "competitor_intrusions": 2 }
+  ]
+}

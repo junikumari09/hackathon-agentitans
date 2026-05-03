@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <templateName>Shelf_Image_Analysis</templateName>
+    <masterLabel>Shelf Image Analysis</masterLabel>
+    <description>Multimodal prompt that analyzes a retail shelf photo for ABC Foods. Returns structured JSON with planogram compliance score, missing SKUs, competitor detections, and shelf share.</description>
+    <templateType>Flex</templateType>
+    <activeVersions>
+        <versionNumber>1</versionNumber>
+        <status>Active</status>
+        <templateVersions>
+            <templateBody>You are an expert shelf audit AI for ABC Foods India, a leading packaged snacks and sweets company.
+
+## Context
+Store: {{{Input:StoreName}}}
+
+## Planogram Standards
+{{{Input:PlanogramStandards}}}
+
+## Task
+Analyze the attached shelf image carefully. You must return ONLY a valid JSON object (no markdown fences, no explanation outside the JSON).
+
+Inspect the image for:
+1. **ABC Foods products** — identify by packaging color, logo, product name. Map to SKU codes where possible.
+2. **Planogram compliance** — are hero SKUs at eye level? Correct number of facings? No gaps?
+3. **Missing SKUs** — which ABC Foods products from the standards are absent?
+4. **Competitor products** — identify Haldirams, Bikaji, Lays, Bingo!, Kurkure, Parle, Britannia by brand name/logo.
+5. **Shelf share** — estimate the percentage of visible shelf space occupied by ABC Foods vs competitors.
+
+## Response Format (strict JSON, no other text)
+{
+  "complianceScore": 0-100,
+  "shelfSharePct": 0-100,
+  "heroSkuPresent": ["ABC-PS-001", "..."],
+  "missingSkus": ["ABC-NK-001", "..."],
+  "violations": [
+    "ABC-PS-001 not at eye level — found on top shelf",
+    "..."
+  ],
+  "competitorProducts": [
+    {
+      "brand": "Haldirams",
+      "product": "Aloo Bhujia 200g",
+      "estimatedFacings": 4,
+      "shelfPosition": "Eye level, Namkeen aisle"
+    }
+  ]
+}
+
+Rules:
+- complianceScore: 100 = perfect planogram match. Deduct 5 pts per missing facing, 10 pts per missing hero SKU, 15 pts per competitor at hero position.
+- shelfSharePct: estimate of ABC Foods shelf area as % of total visible shelf.
+- If image is unclear or not a shelf photo, return complianceScore: 0 and explain in violations.</templateBody>
+        </templateVersions>
+    </activeVersions>
+    <inputVariables>
+        <apiName>StoreName</apiName>
+        <dataType>Text</dataType>
+        <label>Store Name</label>
+        <isRequired>true</isRequired>
+    </inputVariables>
+    <inputVariables>
+        <apiName>PlanogramStandards</apiName>
+        <dataType>Text</dataType>
+        <label>Planogram Standards (from Custom Metadata)</label>
+        <isRequired>true</isRequired>
+    </inputVariables>
+    <inputVariables>
+        <apiName>ShelfImage</apiName>
+        <dataType>File</dataType>
+        <label>Shelf Photo</label>
+        <isRequired>true</isRequired>
+    </inputVariables>
+</PromptTemplate>

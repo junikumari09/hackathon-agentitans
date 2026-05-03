@@ -1,0 +1,270 @@
+{
+  "metadata": {
+    "organization": "ABC Foods",
+    "tagline": "India's Leading Packaged Snacks & Sweets Company",
+    "dataset": "Reference Planogram Layouts",
+    "version": "4.2",
+    "last_updated": "2026-03-15",
+    "season": "Summer 2026 (Apr-Jun)"
+  },
+  "planogram_standards": {
+    "shelf_height_cm": 200,
+    "shelf_depth_cm": 40,
+    "shelf_width_cm": 120,
+    "facing_unit_cm": 10,
+    "eye_level_shelves": [2, 3],
+    "total_shelf_levels": 5,
+    "shelf_level_descriptions": {
+      "1": "Bottom Shelf (Floor Level)",
+      "2": "Lower Mid Shelf",
+      "3": "Eye Level (Prime)",
+      "4": "Upper Mid Shelf",
+      "5": "Top Shelf"
+    }
+  },
+  "planograms": [
+    {
+      "planogram_id": "PLG-PS-001",
+      "name": "Potato Snacks & Extruded Snacks - Main Aisle",
+      "category": "Potato Snacks / Extruded Snacks",
+      "applicable_store_tiers": ["A", "B"],
+      "gondola_section": "Aisle-2-West",
+      "total_facings": 52,
+      "created_date": "2026-01-15",
+      "effective_date": "2026-04-01",
+      "expiry_date": "2026-09-30",
+      "compliance_threshold_pct": 90,
+      "image_reference": "planograms/PLG-PS-001-reference.jpg",
+      "shelf_layout": [
+        {
+          "shelf_level": 5,
+          "shelf_label": "Top Shelf",
+          "total_facings": 8,
+          "products": [
+            { "position": 1, "sku_id": "ABC-PS-003", "facings": 4, "product_name": "Cream & Onion Chips",     "facing_width_cm": 10, "stack_height": 1 },
+            { "position": 2, "sku_id": "ABC-PS-004", "facings": 4, "product_name": "Potato Sticks - Peri Peri","facing_width_cm": 10, "stack_height": 1 }
+          ]
+        },
+        {
+          "shelf_level": 4,
+          "shelf_label": "Upper Mid Shelf",
+          "total_facings": 10,
+          "products": [
+            { "position": 1, "sku_id": "ABC-PS-003", "facings": 4, "product_name": "Cream & Onion Chips",     "facing_width_cm": 10, "stack_height": 2 },
+            { "position": 2, "sku_id": "ABC-ES-001", "facings": 4, "product_name": "Masala Puffs",            "facing_width_cm": 10, "stack_height": 2 },
+            { "position": 3, "sku_id": "ABC-PS-004", "facings": 2, "product_name": "Potato Sticks - Peri Peri","facing_width_cm": 10, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 3,
+          "shelf_label": "Eye Level (Prime)",
+          "total_facings": 16,
+          "products": [
+            { "position": 1, "sku_id": "ABC-PS-001", "facings": 6, "product_name": "Classic Salted Wafers",   "facing_width_cm": 10, "stack_height": 2, "priority": "hero_sku" },
+            { "position": 2, "sku_id": "ABC-PS-002", "facings": 6, "product_name": "Masala Wafers",           "facing_width_cm": 10, "stack_height": 2, "priority": "hero_sku" },
+            { "position": 3, "sku_id": "ABC-ES-001", "facings": 4, "product_name": "Masala Puffs",            "facing_width_cm": 10, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 2,
+          "shelf_label": "Lower Mid Shelf",
+          "total_facings": 10,
+          "products": [
+            { "position": 1, "sku_id": "ABC-PS-001", "facings": 4, "product_name": "Classic Salted Wafers",   "facing_width_cm": 10, "stack_height": 3 },
+            { "position": 2, "sku_id": "ABC-PS-002", "facings": 4, "product_name": "Masala Wafers",           "facing_width_cm": 10, "stack_height": 3 },
+            { "position": 3, "sku_id": "ABC-PS-003", "facings": 2, "product_name": "Cream & Onion Chips",     "facing_width_cm": 10, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 1,
+          "shelf_label": "Bottom Shelf",
+          "total_facings": 8,
+          "products": [
+            { "position": 1, "sku_id": "ABC-PS-001", "facings": 4, "product_name": "Classic Salted Wafers",   "facing_width_cm": 10, "stack_height": 4 },
+            { "position": 2, "sku_id": "ABC-PS-002", "facings": 4, "product_name": "Masala Wafers",           "facing_width_cm": 10, "stack_height": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "planogram_id": "PLG-NK-001",
+      "name": "Namkeen - Dedicated Gondola",
+      "category": "Namkeen",
+      "applicable_store_tiers": ["A", "B"],
+      "gondola_section": "Aisle-3-East",
+      "total_facings": 44,
+      "created_date": "2026-01-15",
+      "effective_date": "2026-04-01",
+      "expiry_date": "2026-09-30",
+      "compliance_threshold_pct": 88,
+      "image_reference": "planograms/PLG-NK-001-reference.jpg",
+      "shelf_layout": [
+        {
+          "shelf_level": 5,
+          "shelf_label": "Top Shelf",
+          "total_facings": 6,
+          "products": [
+            { "position": 1, "sku_id": "ABC-NK-004", "facings": 3, "product_name": "Thin Sev",                "facing_width_cm": 10, "stack_height": 1 },
+            { "position": 2, "sku_id": "ABC-NK-002", "facings": 3, "product_name": "Moong Dal Namkeen",       "facing_width_cm": 10, "stack_height": 1 }
+          ]
+        },
+        {
+          "shelf_level": 4,
+          "shelf_label": "Upper Mid Shelf",
+          "total_facings": 9,
+          "products": [
+            { "position": 1, "sku_id": "ABC-NK-002", "facings": 3, "product_name": "Moong Dal Namkeen",       "facing_width_cm": 10, "stack_height": 2 },
+            { "position": 2, "sku_id": "ABC-NK-004", "facings": 3, "product_name": "Thin Sev",                "facing_width_cm": 10, "stack_height": 2 },
+            { "position": 3, "sku_id": "ABC-NK-003", "facings": 3, "product_name": "Khatta Meetha Mix",       "facing_width_cm": 12, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 3,
+          "shelf_label": "Eye Level (Prime)",
+          "total_facings": 14,
+          "products": [
+            { "position": 1, "sku_id": "ABC-NK-001", "facings": 6, "product_name": "Aloo Bhujia",             "facing_width_cm": 10, "stack_height": 2, "priority": "hero_sku" },
+            { "position": 2, "sku_id": "ABC-NK-003", "facings": 5, "product_name": "Khatta Meetha Mix",       "facing_width_cm": 12, "stack_height": 2 },
+            { "position": 3, "sku_id": "ABC-NK-002", "facings": 3, "product_name": "Moong Dal Namkeen",       "facing_width_cm": 10, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 2,
+          "shelf_label": "Lower Mid Shelf",
+          "total_facings": 8,
+          "products": [
+            { "position": 1, "sku_id": "ABC-NK-001", "facings": 5, "product_name": "Aloo Bhujia",             "facing_width_cm": 10, "stack_height": 3 },
+            { "position": 2, "sku_id": "ABC-NK-003", "facings": 3, "product_name": "Khatta Meetha Mix",       "facing_width_cm": 12, "stack_height": 3 }
+          ]
+        },
+        {
+          "shelf_level": 1,
+          "shelf_label": "Bottom Shelf",
+          "total_facings": 7,
+          "products": [
+            { "position": 1, "sku_id": "ABC-NK-001", "facings": 4, "product_name": "Aloo Bhujia",             "facing_width_cm": 10, "stack_height": 4 },
+            { "position": 2, "sku_id": "ABC-NK-003", "facings": 3, "product_name": "Khatta Meetha Mix",       "facing_width_cm": 12, "stack_height": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "planogram_id": "PLG-SW-001",
+      "name": "Indian Sweets & Gift Packs - Seasonal Display",
+      "category": "Indian Sweets",
+      "applicable_store_tiers": ["A", "B"],
+      "gondola_section": "Perimeter-Wall-South",
+      "total_facings": 36,
+      "created_date": "2026-01-15",
+      "effective_date": "2026-04-01",
+      "expiry_date": "2026-09-30",
+      "compliance_threshold_pct": 85,
+      "image_reference": "planograms/PLG-SW-001-reference.jpg",
+      "shelf_layout": [
+        {
+          "shelf_level": 5,
+          "shelf_label": "Top Shelf",
+          "total_facings": 4,
+          "products": [
+            { "position": 1, "sku_id": "ABC-SW-004", "facings": 4, "product_name": "Kaju Katli Gift Box",      "facing_width_cm": 15, "stack_height": 1 }
+          ]
+        },
+        {
+          "shelf_level": 4,
+          "shelf_label": "Upper Mid Shelf",
+          "total_facings": 8,
+          "products": [
+            { "position": 1, "sku_id": "ABC-SW-004", "facings": 4, "product_name": "Kaju Katli Gift Box",      "facing_width_cm": 15, "stack_height": 2 },
+            { "position": 2, "sku_id": "ABC-SW-002", "facings": 4, "product_name": "Gulab Jamun - Tin",        "facing_width_cm": 15, "stack_height": 2 }
+          ]
+        },
+        {
+          "shelf_level": 3,
+          "shelf_label": "Eye Level (Prime)",
+          "total_facings": 12,
+          "products": [
+            { "position": 1, "sku_id": "ABC-SW-001", "facings": 5, "product_name": "Soan Papdi - Rose",        "facing_width_cm": 12, "stack_height": 2, "priority": "hero_sku" },
+            { "position": 2, "sku_id": "ABC-SW-003", "facings": 4, "product_name": "Besan Laddoo",             "facing_width_cm": 12, "stack_height": 2 },
+            { "position": 3, "sku_id": "ABC-SW-002", "facings": 3, "product_name": "Gulab Jamun - Tin",        "facing_width_cm": 15, "stack_height": 1 }
+          ]
+        },
+        {
+          "shelf_level": 2,
+          "shelf_label": "Lower Mid Shelf",
+          "total_facings": 8,
+          "products": [
+            { "position": 1, "sku_id": "ABC-SW-001", "facings": 4, "product_name": "Soan Papdi - Rose",        "facing_width_cm": 12, "stack_height": 3 },
+            { "position": 2, "sku_id": "ABC-SW-003", "facings": 4, "product_name": "Besan Laddoo",             "facing_width_cm": 12, "stack_height": 3 }
+          ]
+        },
+        {
+          "shelf_level": 1,
+          "shelf_label": "Bottom Shelf",
+          "total_facings": 4,
+          "products": [
+            { "position": 1, "sku_id": "ABC-SW-002", "facings": 4, "product_name": "Gulab Jamun - Tin",        "facing_width_cm": 15, "stack_height": 3 }
+          ]
+        }
+      ]
+    }
+  ],
+  "compliance_audit_log": [
+    {
+      "audit_id": "AUD-2026-0312",
+      "store_id": "STR-001",
+      "planogram_id": "PLG-PS-001",
+      "audit_date": "2026-03-12",
+      "auditor_rep_id": "REP-011",
+      "overall_compliance_pct": 95.0,
+      "issues_found": [
+        { "sku_id": "ABC-PS-003", "issue": "2 facings missing at upper mid shelf", "severity": "Low" }
+      ],
+      "corrective_action": "Restocked from back room during visit",
+      "resolved": true,
+      "resolution_date": "2026-03-12"
+    },
+    {
+      "audit_id": "AUD-2026-0319",
+      "store_id": "STR-008",
+      "planogram_id": "PLG-NK-001",
+      "audit_date": "2026-03-19",
+      "auditor_rep_id": "REP-013",
+      "overall_compliance_pct": 71.0,
+      "issues_found": [
+        { "sku_id": "ABC-NK-001", "issue": "Competitor SKU (Haldiram Bhujia) placed at eye level hero spot", "severity": "Critical" },
+        { "sku_id": "ABC-NK-003", "issue": "Only 2 of 5 required facings present at eye level",              "severity": "High" },
+        { "sku_id": "ABC-NK-004", "issue": "Product entirely absent from top shelf",                         "severity": "Medium" }
+      ],
+      "corrective_action": "Planogram reset initiated. Escalated to West Region Manager Suresh Mehta.",
+      "resolved": false,
+      "resolution_date": null
+    },
+    {
+      "audit_id": "AUD-2026-0325",
+      "store_id": "STR-003",
+      "planogram_id": "PLG-SW-001",
+      "audit_date": "2026-03-25",
+      "auditor_rep_id": "REP-021",
+      "overall_compliance_pct": 98.0,
+      "issues_found": [],
+      "corrective_action": null,
+      "resolved": true,
+      "resolution_date": "2026-03-25"
+    },
+    {
+      "audit_id": "AUD-2026-0331",
+      "store_id": "STR-005",
+      "planogram_id": "PLG-PS-001",
+      "audit_date": "2026-03-31",
+      "auditor_rep_id": "REP-031",
+      "overall_compliance_pct": 82.0,
+      "issues_found": [
+        { "sku_id": "ABC-PS-001", "issue": "4 of 6 eye-level facings occupied by Bingo! SKU",               "severity": "Critical" },
+        { "sku_id": "ABC-ES-001", "issue": "Shelf label missing; price tag not visible",                     "severity": "Medium" }
+      ],
+      "corrective_action": "Removed competitor from hero position. Raised shelf-label request to store manager.",
+      "resolved": false,
+      "resolution_date": null
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "metadata": {
+    "organization": "ABC Foods",
+    "tagline": "India's Leading Packaged Snacks & Sweets Company",
+    "dataset": "Store Master",
+    "version": "1.4",
+    "last_updated": "2026-04-01",
+    "total_stores": 8,
+    "country": "India",
+    "currency": "INR"
+  },
+  "regions": [
+    { "region_id": "RGN-WEST",  "region_name": "West India",  "manager": "Suresh Mehta" },
+    { "region_id": "RGN-NORTH", "region_name": "North India", "manager": "Priya Sharma" },
+    { "region_id": "RGN-SOUTH", "region_name": "South India", "manager": "Anand Krishnan" },
+    { "region_id": "RGN-EAST",  "region_name": "East India",  "manager": "Debashish Roy" }
+  ],
+  "stores": [
+    {
+      "store_id": "STR-001",
+      "store_name": "ABC Foods - Andheri West, Mumbai",
+      "store_type": "Flagship",
+      "region_id": "RGN-WEST",
+      "address": {
+        "street": "14, Lokhandwala Market, Andheri West",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "pin_code": "400053",
+        "country": "India"
+      },
+      "coordinates": { "lat": 19.1362, "lng": 72.8267 },
+      "store_manager": "Rekha Joshi",
+      "phone": "+91-22-4455-0101",
+      "email": "store001@abcfoods.in",
+      "opening_hours": { "weekdays": "09:00-21:00", "weekend": "09:00-22:00" },
+      "store_size_sqft": 7800,
+      "total_shelving_units": 110,
+      "checkout_lanes": 8,
+      "sales_rep_id": "REP-011",
+      "visit_frequency": "Weekly",
+      "last_visit_date": "2026-04-07",
+      "store_tier": "A",
+      "is_active": true,
+      "opened_date": "2018-11-15"
+    },
+    {
+      "store_id": "STR-002",
+      "store_name": "ABC Foods - Bandra, Mumbai",
+      "store_type": "Standard",
+      "region_id": "RGN-WEST",
+      "address": {
+        "street": "27, Hill Road, Bandra West",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "pin_code": "400050",
+        "country": "India"
+      },
+      "coordinates": { "lat": 19.0596, "lng": 72.8295 },
+      "store_manager": "Nilesh Patil",
+      "phone": "+91-22-4455-0202",
+      "email": "store002@abcfoods.in",
+      "opening_hours": { "weekdays": "09:30-21:30", "weekend": "09:00-22:00" },
+      "store_size_sqft": 4800,
+      "total_shelving_units": 68,
+      "checkout_lanes": 5,
+      "sales_rep_id": "REP-012",
+      "visit_frequency": "Bi-Weekly",
+      "last_visit_date": "2026-04-01",
+      "store_tier": "B",
+      "is_active": true,
+      "opened_date": "2020-05-10"
+    },
+    {
+      "store_id": "STR-003",
+      "store_name": "ABC Foods - Connaught Place, New Delhi",
+      "store_type": "Flagship",
+      "region_id": "RGN-NORTH",
+      "address": {
+        "street": "Block B, Connaught Place",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pin_code": "110001",
+        "country": "India"
+      },
+      "coordinates": { "lat": 28.6315, "lng": 77.2167 },
+      "store_manager": "Amit Gupta",
+      "phone": "+91-11-4455-0303",
+      "email": "store003@abcfoods.in",
+      "opening_hours": { "weekdays": "10:00-21:00", "weekend": "10:00-22:00" },
+      "store_size_sqft": 9200,
+      "total_shelving_units": 130,
+      "checkout_lanes": 10,
+      "sales_rep_id": "REP-021",
+      "visit_frequency": "Weekly",
+      "last_visit_date": "2026-04-08",
+      "store_tier": "A",
+      "is_active": true,
+      "opened_date": "2019-03-20"
+    },
+    {
+      "store_id": "STR-004",
+      "store_name": "ABC Foods - Lajpat Nagar, New Delhi",
+      "store_type": "Standard",
+      "region_id": "RGN-NORTH",
+      "address": {
+        "street": "Central Market, Lajpat Nagar II",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pin_code": "110024",
+        "country": "India"
+      },
+      "coordinates": { "lat": 28.5700, "lng": 77.2400 },
+      "store_manager": "Sunita Yadav",
+      "phone": "+91-11-4455-0404",
+      "email": "store004@abcfoods.in",
+      "opening_hours": { "weekdays": "10:00-21:00", "weekend": "10:00-21:30" },
+      "store_size_sqft": 5200,
+      "total_shelving_units": 72,
+      "checkout_lanes": 5,
+      "sales_rep_id": "REP-022",
+      "visit_frequency": "Bi-Weekly",
+      "last_visit_date": "2026-03-28",
+      "store_tier": "B",
+      "is_active": true,
+      "opened_date": "2021-02-01"
+    },
+    {
+      "store_id": "STR-005",
+      "store_name": "ABC Foods - Koramangala, Bengaluru",
+      "store_type": "Flagship",
+      "region_id": "RGN-SOUTH",
+      "address": {
+        "street": "80 Feet Road, 4th Block, Koramangala",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pin_code": "560034",
+        "country": "India"
+      },
+      "coordinates": { "lat": 12.9352, "lng": 77.6245 },
+      "store_manager": "Kavitha Reddy",
+      "phone": "+91-80-4455-0505",
+      "email": "store005@abcfoods.in",
+      "opening_hours": { "weekdays": "09:00-22:00", "weekend": "09:00-22:00" },
+      "store_size_sqft": 8800,
+      "total_shelving_units": 125,
+      "checkout_lanes": 9,
+      "sales_rep_id": "REP-031",
+      "visit_frequency": "Weekly",
+      "last_visit_date": "2026-04-09",
+      "store_tier": "A",
+      "is_active": true,
+      "opened_date": "2020-08-15"
+    },
+    {
+      "store_id": "STR-006",
+      "store_name": "ABC Foods - T. Nagar, Chennai",
+      "store_type": "Standard",
+      "region_id": "RGN-SOUTH",
+      "address": {
+        "street": "23, Usman Road, T. Nagar",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "pin_code": "600017",
+        "country": "India"
+      },
+      "coordinates": { "lat": 13.0418, "lng": 80.2341 },
+      "store_manager": "Venkatesh Iyer",
+      "phone": "+91-44-4455-0606",
+      "email": "store006@abcfoods.in",
+      "opening_hours": { "weekdays": "09:30-21:30", "weekend": "09:00-22:00" },
+      "store_size_sqft": 5600,
+      "total_shelving_units": 80,
+      "checkout_lanes": 6,
+      "sales_rep_id": "REP-032",
+      "visit_frequency": "Bi-Weekly",
+      "last_visit_date": "2026-04-02",
+      "store_tier": "B",
+      "is_active": true,
+      "opened_date": "2022-01-10"
+    },
+    {
+      "store_id": "STR-007",
+      "store_name": "ABC Foods - Park Street, Kolkata",
+      "store_type": "Standard",
+      "region_id": "RGN-EAST",
+      "address": {
+        "street": "45 Park Street",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "pin_code": "700016",
+        "country": "India"
+      },
+      "coordinates": { "lat": 22.5513, "lng": 88.3526 },
+      "store_manager": "Subhajit Das",
+      "phone": "+91-33-4455-0707",
+      "email": "store007@abcfoods.in",
+      "opening_hours": { "weekdays": "10:00-21:00", "weekend": "10:00-21:30" },
+      "store_size_sqft": 5000,
+      "total_shelving_units": 70,
+      "checkout_lanes": 5,
+      "sales_rep_id": "REP-041",
+      "visit_frequency": "Bi-Weekly",
+      "last_visit_date": "2026-03-30",
+      "store_tier": "B",
+      "is_active": true,
+      "opened_date": "2022-06-20"
+    },
+    {
+      "store_id": "STR-008",
+      "store_name": "ABC Foods - CG Road, Ahmedabad",
+      "store_type": "Standard",
+      "region_id": "RGN-WEST",
+      "address": {
+        "street": "CG Road, Navrangpura",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "pin_code": "380009",
+        "country": "India"
+      },
+      "coordinates": { "lat": 23.0392, "lng": 72.5607 },
+      "store_manager": "Hetal Shah",
+      "phone": "+91-79-4455-0808",
+      "email": "store008@abcfoods.in",
+      "opening_hours": { "weekdays": "09:30-21:30", "weekend": "09:00-22:00" },
+      "store_size_sqft": 4900,
+      "total_shelving_units": 66,
+      "checkout_lanes": 5,
+      "sales_rep_id": "REP-013",
+      "visit_frequency": "Bi-Weekly",
+      "last_visit_date": "2026-04-03",
+      "store_tier": "B",
+      "is_active": true,
+      "opened_date": "2023-01-25"
+    }
+  ],
+  "sales_reps": [
+    {
+      "rep_id": "REP-011",
+      "rep_name": "Rohan Desai",
+      "region_id": "RGN-WEST",
+      "email": "r.desai@abcfoods.in",
+      "phone": "+91-98201-11001",
+      "assigned_stores": ["STR-001"]
+    },
+    {
+      "rep_id": "REP-012",
+      "rep_name": "Pooja Nair",
+      "region_id": "RGN-WEST",
+      "email": "p.nair@abcfoods.in",
+      "phone": "+91-98201-11002",
+      "assigned_stores": ["STR-002"]
+    },
+    {
+      "rep_id": "REP-013",
+      "rep_name": "Chirag Patel",
+      "region_id": "RGN-WEST",
+      "email": "c.patel@abcfoods.in",
+      "phone": "+91-98201-11003",
+      "assigned_stores": ["STR-008"]
+    },
+    {
+      "rep_id": "REP-021",
+      "rep_name": "Neha Kapoor",
+      "region_id": "RGN-NORTH",
+      "email": "n.kapoor@abcfoods.in",
+      "phone": "+91-98101-21001",
+      "assigned_stores": ["STR-003"]
+    },
+    {
+      "rep_id": "REP-022",
+      "rep_name": "Vikram Singh",
+      "region_id": "RGN-NORTH",
+      "email": "v.singh@abcfoods.in",
+      "phone": "+91-98101-21002",
+      "assigned_stores": ["STR-004"]
+    },
+    {
+      "rep_id": "REP-031",
+      "rep_name": "Lakshmi Prasad",
+      "region_id": "RGN-SOUTH",
+      "email": "l.prasad@abcfoods.in",
+      "phone": "+91-98441-31001",
+      "assigned_stores": ["STR-005"]
+    },
+    {
+      "rep_id": "REP-032",
+      "rep_name": "Arun Balaji",
+      "region_id": "RGN-SOUTH",
+      "email": "a.balaji@abcfoods.in",
+      "phone": "+91-98441-31002",
+      "assigned_stores": ["STR-006"]
+    },
+    {
+      "rep_id": "REP-041",
+      "rep_name": "Suman Ghosh",
+      "region_id": "RGN-EAST",
+      "email": "s.ghosh@abcfoods.in",
+      "phone": "+91-98301-41001",
+      "assigned_stores": ["STR-007"]
+    }
+  ]
+}

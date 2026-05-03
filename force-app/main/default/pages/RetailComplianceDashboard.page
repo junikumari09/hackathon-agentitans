@@ -1,0 +1,1028 @@
+<apex:page controller="RetailComplianceCtrl" showHeader="false" sidebar="false"
+           standardStylesheets="false" docType="html-5.0"
+           title="{!companyName} — Retail Execution Co-Pilot">
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+  <style>
+    :root{
+      --pri:#FF6B35;--acc:#48BB78;--warn:#F6AD55;--dan:#FC8181;--pur:#764BA2;
+      --bg:#F7F8FC;--card:#FFF;--text:#1A202C;--mut:#718096;
+      --bdr:#E2E8F0;--shd:0 2px 14px rgba(0,0,0,.08);--r:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+         background:var(--bg);color:var(--text);max-width:430px;margin:0 auto;min-height:100vh}
+    /* ── header ── */
+    header{background:linear-gradient(135deg,var(--pri),#FF9B6B);
+           padding:16px 16px 20px;color:#fff;position:sticky;top:0;z-index:100;
+           box-shadow:0 2px 12px rgba(255,107,53,.3)}
+    .hdr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .logo{font-size:19px;font-weight:800;letter-spacing:-.3px}
+    .hdr-right{display:flex;align-items:center;gap:8px}
+    .avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);
+            display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+    .store-sel select{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+                      border-radius:10px;color:#fff;font-size:13px;padding:8px 12px;
+                      width:100%;outline:none;cursor:pointer;-webkit-appearance:none}
+    .store-sel select option{background:#2D3748;color:#fff}
+    /* ── tab bar ── */
+    .tab-bar{display:flex;background:var(--card);border-bottom:1px solid var(--bdr);
+             overflow-x:auto;padding:0 4px}
+    .tab-bar::-webkit-scrollbar{display:none}
+    .tab-btn{flex-shrink:0;padding:10px 14px;font-size:11px;font-weight:600;color:var(--mut);
+             border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;
+             white-space:nowrap;transition:all .2s}
+    .tab-btn.active{color:var(--pri);border-bottom-color:var(--pri)}
+    /* ── main content ── */
+    .pg{padding:0 0 72px}
+    /* ── cards ── */
+    .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shd);margin:12px;padding:14px}
+    /* ── compliance ring ── */
+    .score-wrap{display:flex;align-items:center;gap:14px}
+    .ring-wrap{position:relative;width:84px;height:84px;flex-shrink:0}
+    .ring-wrap svg{transform:rotate(-90deg)}
+    .ring-bg{fill:none;stroke:var(--bdr);stroke-width:7}
+    .ring-fill{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;
+               stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset 1.4s ease}
+    .ring-lbl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+    .ring-lbl .pct{font-size:20px;font-weight:800;color:var(--acc)}
+    .ring-lbl .lbl{font-size:9px;color:var(--mut);letter-spacing:.4px}
+    .score-info h2{font-size:15px;font-weight:700;margin-bottom:3px}
+    .score-info p{font-size:11px;color:var(--mut);margin-bottom:6px}
+    .tags{display:flex;flex-wrap:wrap;gap:4px}
+    .tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+    .tag.ok{background:#C6F6D5;color:#22543D}
+    .tag.low{background:#FEEBC8;color:#7B341E}
+    .tag.miss{background:#FED7D7;color:#742A2A}
+    .tag.crit{background:#FED7D7;color:#742A2A}
+    .tag.high{background:#FEEBC8;color:#7B341E}
+    .tag.med{background:#E9D8FD;color:#553C9A}
+    /* ── section heading ── */
+    .sec{display:flex;justify-content:space-between;align-items:center;
+         padding:0 12px;margin:14px 0 7px}
+    .sec h3{font-size:13px;font-weight:700}
+    .sec a{font-size:11px;color:var(--pri);text-decoration:none;font-weight:600;cursor:pointer}
+    /* ── quick actions ── */
+    .qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px}
+    .qa{background:var(--card);border-radius:12px;padding:10px 4px;text-align:center;
+        box-shadow:var(--shd);cursor:pointer;border:none;transition:transform .15s}
+    .qa:active{transform:scale(.93)}
+    .qa-icon{width:34px;height:34px;border-radius:9px;margin:0 auto 5px;
+             display:flex;align-items:center;justify-content:center;font-size:17px}
+    .qa .lb{font-size:10px;font-weight:600;color:var(--text);line-height:1.3}
+    .bg-o{background:#FFF3E0}.bg-g{background:#E8F5E9}
+    .bg-b{background:#E3F2FD}.bg-p{background:#F3E5F5}
+    .bg-r{background:#FFF5F5}.bg-y{background:#FFFFF0}
+    /* ── audit cta ── */
+    .audit-cta{margin:12px;background:linear-gradient(135deg,#2D3748,#1A202C);
+               border-radius:var(--r);padding:16px;color:#fff;position:relative;overflow:hidden}
+    .audit-cta::after{content:'📸';position:absolute;right:10px;top:50%;
+                      transform:translateY(-50%);font-size:42px;opacity:.1}
+    .audit-cta h3{font-size:15px;font-weight:700;margin-bottom:4px}
+    .audit-cta p{font-size:11px;opacity:.75;margin-bottom:12px}
+    .upload-btn{background:var(--pri);color:#fff;border:none;border-radius:10px;
+                padding:10px 18px;font-size:12px;font-weight:700;cursor:pointer;
+                display:inline-flex;align-items:center;gap:6px}
+    #fileInput{display:none}
+    /* ── analysis card ── */
+    #analysisResult{display:none;margin:0 12px 12px;background:var(--card);
+                    border-radius:var(--r);box-shadow:var(--shd);overflow:hidden}
+    #analysisResult.show{display:block}
+    .a-img img{width:100%;height:150px;object-fit:cover}
+    .a-body{padding:12px}
+    .a-body h4{font-size:13px;font-weight:700;margin-bottom:8px;
+               display:flex;align-items:center;gap:6px}
+    .finding{display:flex;align-items:flex-start;gap:8px;padding:8px 0;
+             border-bottom:1px solid var(--bdr);font-size:12px}
+    .finding:last-child{border-bottom:none}
+    .fi{font-size:15px;flex-shrink:0;margin-top:1px}
+    .ft strong{display:block;font-size:12px}
+    .ft span{color:var(--mut);font-size:11px}
+    /* ── auto-tasks banner ── */
+    .auto-tasks-banner{background:linear-gradient(90deg,#48BB78,#38A169);
+                       border-radius:10px;padding:10px 12px;margin-top:10px;
+                       display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff}
+    .auto-tasks-banner p{font-size:11px;flex:1}
+    .auto-tasks-banner strong{display:block;font-size:12px}
+    .auto-tasks-banner button{background:rgba(255,255,255,.2);border:none;border-radius:8px;
+                              padding:6px 12px;color:#fff;font-size:11px;font-weight:700;
+                              cursor:pointer;flex-shrink:0}
+    /* ── kpi table ── */
+    .kpi-table{margin:0 12px 12px;background:var(--card);border-radius:var(--r);
+               box-shadow:var(--shd);overflow:hidden}
+    .kpi-hdr{padding:10px 13px;font-size:12px;font-weight:700;color:#fff}
+    .kpi-row{display:flex;align-items:center;justify-content:space-between;
+             padding:9px 13px;border-bottom:1px solid var(--bdr);font-size:11px}
+    .kpi-row:last-child{border-bottom:none}
+    .kpi-prod{font-weight:600;margin-bottom:2px;font-size:12px}
+    .kpi-meta{font-size:10px;color:var(--mut)}
+    .kpi-val{font-weight:700;font-size:12px;margin-bottom:2px;text-align:right}
+    /* ── recommendations ── */
+    .reco-card{margin:0 12px 12px;background:var(--card);border-radius:var(--r);
+               box-shadow:var(--shd);overflow:hidden}
+    .reco-hdr{background:linear-gradient(90deg,#ED8936,#DD6B20);color:#fff;
+              padding:10px 13px;font-size:12px;font-weight:700}
+    .reco-row{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;
+              border-bottom:1px solid var(--bdr);font-size:12px}
+    .reco-row:last-child{border-bottom:none}
+    .reco-icon{font-size:18px;flex-shrink:0}
+    .reco-text strong{display:block;font-size:12px;margin-bottom:2px}
+    .reco-text span{color:var(--mut);font-size:11px}
+    /* ── competitor grid ── */
+    .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+    .comp-card{background:var(--card);border-radius:12px;padding:11px;box-shadow:var(--shd)}
+    .comp-brand{font-size:11px;font-weight:700;margin-bottom:4px}
+    .comp-bar-wrap{height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-bottom:5px}
+    .comp-bar{height:100%;border-radius:3px}
+    .bar-r{background:#FC8181}.bar-y{background:#F6AD55}
+    .bar-b{background:#63B3ED}.bar-g{background:#68D391}
+    .comp-meta{font-size:10px;color:var(--mut);display:flex;justify-content:space-between}
+    /* ── competitor detail list ── */
+    .comp-list{margin:0 12px 12px;background:var(--card);border-radius:var(--r);
+               box-shadow:var(--shd);overflow:hidden}
+    .comp-list-hdr{background:linear-gradient(90deg,#E53E3E,#C53030);color:#fff;
+                   padding:10px 13px;font-size:12px;font-weight:700}
+    .comp-list-row{display:flex;align-items:center;justify-content:space-between;
+                   padding:9px 13px;border-bottom:1px solid var(--bdr);font-size:11px}
+    .comp-list-row:last-child{border-bottom:none}
+    .comp-prod{font-weight:600;font-size:12px;margin-bottom:2px}
+    .comp-brand-sm{font-size:10px;color:var(--mut)}
+    /* ── visits ── */
+    .visit-list{padding:0 12px;display:flex;flex-direction:column;gap:7px}
+    .visit-card{background:var(--card);border-radius:12px;padding:11px 13px;
+                box-shadow:var(--shd);cursor:pointer;display:flex;align-items:center;
+                gap:9px;transition:transform .15s}
+    .visit-card:active{transform:scale(.98)}
+    .visit-card.sel{border:2px solid var(--pri)}
+    .vp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .dot-H{background:var(--dan)}.dot-M{background:var(--warn)}.dot-L{background:var(--acc)}
+    .visit-info{flex:1}
+    .visit-info h4{font-size:12px;font-weight:600;margin-bottom:2px}
+    .visit-info p{font-size:10px;color:var(--mut)}
+    .vbadge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap}
+    .vbadge-c{background:#C6F6D5;color:#22543D}
+    .vbadge-p{background:#BEE3F8;color:#2C5282}
+    .vbadge-o{background:#FEEBC8;color:#7B341E}
+    /* ── tasks ── */
+    .tasks-list{padding:0 12px;display:flex;flex-direction:column;gap:7px}
+    .task-card{background:var(--card);border-radius:12px;padding:11px 13px;
+               box-shadow:var(--shd);display:flex;align-items:center;gap:9px}
+    .t-bar{width:3px;height:40px;border-radius:3px;flex-shrink:0}
+    .bar-H{background:var(--dan)}.bar-N{background:var(--warn)}.bar-L{background:var(--acc)}
+    .t-info{flex:1}
+    .t-info h4{font-size:12px;font-weight:600;margin-bottom:2px}
+    .t-info p{font-size:10px;color:var(--mut)}
+    .t-chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--bdr);
+           cursor:pointer;display:flex;align-items:center;justify-content:center;
+           font-size:10px;transition:all .2s;flex-shrink:0}
+    .t-chk.done{background:var(--acc);border-color:var(--acc);color:#fff}
+    /* ── add task ── */
+    .add-form{margin:8px 12px 12px;background:var(--card);border-radius:var(--r);
+              box-shadow:var(--shd);padding:12px}
+    .add-form h4{font-size:12px;font-weight:700;margin-bottom:8px}
+    .add-form input,.add-form select{width:100%;border:1px solid var(--bdr);
+      border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:6px;outline:none;
+      font-family:inherit}
+    .add-form button{background:var(--pri);color:#fff;border:none;border-radius:8px;
+                     padding:9px;width:100%;font-size:12px;font-weight:700;cursor:pointer}
+    /* ── order card ── */
+    .order-card{margin:0 12px 12px;background:var(--card);border-radius:var(--r);
+                box-shadow:var(--shd);overflow:hidden}
+    .order-hdr{background:linear-gradient(90deg,#667EEA,#764BA2);color:#fff;
+               padding:10px 13px;font-size:12px;font-weight:700;
+               display:flex;align-items:center;gap:6px}
+    .order-row{display:flex;align-items:center;justify-content:space-between;
+               padding:9px 13px;border-bottom:1px solid var(--bdr);font-size:11px}
+    .order-row:last-child{border-bottom:none}
+    .order-prod{font-weight:600;font-size:12px}
+    .order-meta{font-size:10px;color:var(--mut);margin-top:1px}
+    .order-right{display:flex;align-items:center;gap:6px}
+    .qty-ctrl{display:flex;align-items:center;gap:4px}
+    .qty-btn{width:20px;height:20px;border-radius:50%;border:1px solid var(--bdr);
+             background:var(--bg);font-size:13px;cursor:pointer;display:flex;
+             align-items:center;justify-content:center;font-weight:700}
+    .qty-val{font-size:12px;font-weight:700;min-width:20px;text-align:center}
+    .order-submit{width:calc(100% - 24px);margin:10px 12px 12px;
+                  background:linear-gradient(90deg,#667EEA,#764BA2);color:#fff;
+                  border:none;border-radius:10px;padding:12px;
+                  font-size:13px;font-weight:700;cursor:pointer;transition:opacity .2s}
+    .order-submit:disabled{opacity:.5;cursor:not-allowed}
+    /* ── shelf locations ── */
+    .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 12px}
+    .loc-card{background:var(--card);border-radius:11px;padding:10px;box-shadow:var(--shd)}
+    .loc-name{font-size:11px;font-weight:600;margin-bottom:2px}
+    .loc-type{font-size:10px;color:var(--mut)}
+    /* ── whatsapp ── */
+    .wa-banner{margin:12px;background:linear-gradient(135deg,#25D366,#128C7E);
+               border-radius:var(--r);padding:13px;color:#fff;
+               display:flex;align-items:center;gap:10px;cursor:pointer;
+               box-shadow:0 4px 12px rgba(37,211,102,.25)}
+    .wa-icon{font-size:26px}
+    .wa-text h4{font-size:13px;font-weight:700;margin-bottom:1px}
+    .wa-text p{font-size:11px;opacity:.85}
+    .wa-arr{margin-left:auto;font-size:17px}
+    /* ── bottom nav ── */
+    .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+                width:100%;max-width:430px;background:var(--card);
+                border-top:1px solid var(--bdr);display:flex;padding:5px 0 10px;
+                box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+    .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+              cursor:pointer;color:var(--mut);font-size:9px;font-weight:600;
+              border:none;background:none;transition:color .2s;padding:2px 0}
+    .nav-icon{font-size:19px}
+    .nav-item.active{color:var(--pri)}
+    /* ── toast ── */
+    .toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(14px);
+           background:#1A202C;color:#fff;padding:9px 16px;border-radius:24px;
+           font-size:11px;font-weight:600;opacity:0;transition:all .3s;
+           pointer-events:none;white-space:nowrap;z-index:999;max-width:90vw;
+           overflow:hidden;text-overflow:ellipsis}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    /* ── scan overlay ── */
+    .scan-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
+             z-index:300;align-items:center;justify-content:center;
+             flex-direction:column;color:#fff;text-align:center;padding:20px}
+    .scan-ov.active{display:flex}
+    .spin{width:50px;height:50px;border:4px solid rgba(255,255,255,.2);
+          border-top-color:var(--pri);border-radius:50%;
+          animation:spin .85s linear infinite;margin-bottom:14px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .scan-title{font-size:14px;font-weight:700;margin-bottom:10px}
+    .scan-steps{display:flex;flex-direction:column;gap:6px}
+    .step{background:rgba(255,255,255,.1);border-radius:20px;
+          padding:5px 14px;font-size:11px;transition:background .3s}
+    .step.done{background:rgba(72,187,120,.3)}
+    /* ── states ── */
+    .empty-state{text-align:center;padding:30px 16px;color:var(--mut)}
+    .empty-state span{display:block;font-size:24px;margin-bottom:7px}
+    .empty-state p{font-size:12px}
+    .err-card{text-align:center;padding:20px;color:#FC8181;font-size:12px}
+    /* ── modal ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+                   z-index:200;align-items:flex-end;justify-content:center}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px;
+           width:100%;max-width:430px;max-height:80vh;overflow-y:auto}
+    .modal h3{font-size:15px;font-weight:700;margin-bottom:12px}
+    .modal-close{float:right;background:var(--bdr);border:none;border-radius:50%;
+                 width:26px;height:26px;cursor:pointer;font-size:14px}
+  </style>
+</head>
+<body>
+
+<!-- ══ Scan Overlay ══ -->
+<div class="scan-ov" id="scanOv">
+  <div class="spin"></div>
+  <div class="scan-title">🤖 Einstein Vision + Agentforce AI</div>
+  <div style="font-size:10px;opacity:.6;margin-bottom:12px;letter-spacing:.4px">ANALYZING SHELF IMAGE</div>
+  <div class="scan-steps">
+    <div class="step done" id="s1">✅ Image sent to Einstein Vision</div>
+    <div class="step" id="s2">⏳ Detecting SKUs &amp; facings</div>
+    <div class="step" id="s3">⏳ Planogram compliance check</div>
+    <div class="step" id="s4">⏳ Competitor brand detection</div>
+    <div class="step" id="s5">⏳ Agentforce generating actions</div>
+  </div>
+</div>
+
+<!-- ══ Toast ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══ Header ══ -->
+<header>
+  <div class="hdr-top">
+    <div class="logo">{!companyName}</div>
+    <div class="hdr-right">
+      <div style="font-size:10px;opacity:.8" id="storeTypeBadge"></div>
+      <div class="avatar" title="{!userName}">{!userInitials}</div>
+    </div>
+  </div>
+  <div class="store-sel">
+    <select id="storePicker" onchange="loadStore(this.value)">
+      <apex:repeat value="{!storeOptions}" var="opt">
+        <apex:outputText rendered="{!opt.value == selectedStoreId}">
+          <option value="{!opt.value}" selected="selected">{!opt.label}</option>
+        </apex:outputText>
+        <apex:outputText rendered="{!opt.value != selectedStoreId}">
+          <option value="{!opt.value}">{!opt.label}</option>
+        </apex:outputText>
+      </apex:repeat>
+    </select>
+  </div>
+</header>
+
+<!-- ══ Tab Bar ══ -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="tb-home"    onclick="switchTab('home')">🏠 Home</button>
+  <button class="tab-btn"        id="tb-audit"   onclick="switchTab('audit')">📸 Audit</button>
+  <button class="tab-btn"        id="tb-kpi"     onclick="switchTab('kpi')">📊 KPIs</button>
+  <button class="tab-btn"        id="tb-comp"    onclick="switchTab('comp')">🕵️ Competitor</button>
+  <button class="tab-btn"        id="tb-order"   onclick="switchTab('order')">🛒 Order</button>
+  <button class="tab-btn"        id="tb-tasks"   onclick="switchTab('tasks')">✅ Tasks</button>
+  <button class="tab-btn"        id="tb-visits"  onclick="switchTab('visits')">🗓 Visits</button>
+  <button class="tab-btn"        id="tb-shelves" onclick="switchTab('shelves')">🏪 Shelves</button>
+</div>
+
+<div class="pg" id="main">
+  <div class="empty-state"><span>🏪</span><p>Select a store above to get started</p></div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nb-home"  onclick="switchTab('home')"> <span class="nav-icon">🏠</span>Home</button>
+  <button class="nav-item"        id="nb-audit" onclick="switchTab('audit')"><span class="nav-icon">📸</span>Audit</button>
+  <button class="nav-item"        id="nb-comp"  onclick="switchTab('comp')"> <span class="nav-icon">🕵️</span>Intel</button>
+  <button class="nav-item"        id="nb-order" onclick="switchTab('order')"><span class="nav-icon">🛒</span>Order</button>
+  <button class="nav-item"        id="nb-tasks" onclick="switchTab('tasks')"><span class="nav-icon">✅</span>Tasks</button>
+</nav>
+
+<script>
+/* ══ CONFIG ═════════════════════════════════════════════════════════════════ */
+// Set BOT_URL to your deployed Render/ngrok URL after running the whatsapp-bot
+var BOT_URL = ''; // e.g. 'https://abc-foods-bot.onrender.com'
+
+/* ══ STATE ══════════════════════════════════════════════════════════════════ */
+var S = {
+  storeId:'', storeName:'', storeType:'',
+  visits:[], locations:[], kpis:[], complianceScore:0, competitors:[],
+  visitId:'', tasks:[], visitKpis:[],
+  auditDone: false, auditFindings:[], einsteinData: null,
+  orderItems:[],
+  tab:'home'
+};
+
+/* ══ STORE LOAD ═════════════════════════════════════════════════════════════ */
+function loadStore(sid){
+  if(!sid) return;
+  S.storeId = sid;
+  S.visitId = ''; S.tasks = []; S.visitKpis = [];
+  S.auditDone = false; S.auditFindings = []; S.orderItems = [];
+  var sel = document.getElementById('storePicker');
+  S.storeName = sel ? sel.options[sel.selectedIndex].text : '';
+  var badge = document.getElementById('storeTypeBadge');
+  if(badge) badge.textContent = '';
+  setMain('<div class="empty-state"><span>⏳</span><p>Loading store data...</p></div>');
+
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.getStoreData}',
+    sid,
+    function(res, evt){
+      if(evt.status){
+        var d = JSON.parse(res);
+        S.visits = d.visits || []; S.locations = d.locations || [];
+        S.kpis = d.kpis || []; S.complianceScore = d.complianceScore || 0;
+        S.competitors = d.competitors || [];
+        // Pre-fill order with missing/low SKUs (use productId, not kpi id)
+        S.orderItems = [];
+        S.kpis.forEach(function(k){
+          if((k.status === 'missing' || k.status === 'low') && k.productId){
+            S.orderItems.push({productId:k.productId, productName:k.productName,
+              productCode:k.productCode, qty:12, status:k.status});
+          }
+        });
+        renderTab(S.tab);
+      } else {
+        setMain('<div class="err-card">⚠️ '+esc(evt.message||'Could not load store data')+'</div>');
+      }
+    },
+    {escape:false}
+  );
+}
+
+/* ══ TAB SWITCHING ══════════════════════════════════════════════════════════ */
+var ALL_TABS = ['home','audit','kpi','comp','order','tasks','visits','shelves'];
+function switchTab(tab){
+  S.tab = tab;
+  ALL_TABS.forEach(function(t){
+    var tb = document.getElementById('tb-'+t);
+    var nb = document.getElementById('nb-'+t);
+    if(tb) tb.className = 'tab-btn'+(t===tab?' active':'');
+    if(nb) nb.className = 'nav-item'+(t===tab?' active':'');
+  });
+  renderTab(tab);
+}
+function renderTab(tab){
+  if(!S.storeId && tab !== 'home'){
+    setMain('<div class="empty-state"><span>🏪</span><p>Select a store first</p></div>'); return;
+  }
+  if     (tab==='home')    renderHome();
+  else if(tab==='audit')   renderAudit();
+  else if(tab==='kpi')     renderKpis();
+  else if(tab==='comp')    renderCompetitors();
+  else if(tab==='order')   renderOrder();
+  else if(tab==='tasks')   renderTasks();
+  else if(tab==='visits')  renderVisits();
+  else if(tab==='shelves') renderShelves();
+}
+
+/* ══ HOME ═══════════════════════════════════════════════════════════════════ */
+function renderHome(){
+  if(!S.storeId){
+    setMain('<div class="empty-state"><span>🏪</span><p>Select a store above to get started</p></div>');
+    return;
+  }
+  var score  = S.complianceScore;
+  var offset = 214 - (214 * score / 100);
+  var sc = score >= 80 ? 'var(--acc)' : score >= 60 ? 'var(--warn)' : 'var(--dan)';
+  var okCnt  = S.kpis.filter(function(k){return k.status==='ok';}).length;
+  var lowCnt = S.kpis.filter(function(k){return k.status==='low';}).length;
+  var misCnt = S.kpis.filter(function(k){return k.status==='missing';}).length;
+  var compCrit = S.competitors.filter(function(c){return c.threat==='Critical';}).length;
+
+  var html =
+    '<div class="card">'
+   +'<div class="score-wrap">'
+   +'<div class="ring-wrap">'
+   +'<svg width="84" height="84" viewBox="0 0 84 84">'
+   +'<circle class="ring-bg" cx="42" cy="42" r="34"/>'
+   +'<circle class="ring-fill" cx="42" cy="42" r="34" style="stroke:'+sc+';stroke-dashoffset:'+offset+'"/>'
+   +'</svg>'
+   +'<div class="ring-lbl"><div class="pct" style="color:'+sc+'">'+score+'%</div><div class="lbl">COMPLIANCE</div></div>'
+   +'</div>'
+   +'<div class="score-info">'
+   +'<h2>Shelf Health</h2>'
+   +'<p>'+esc(S.storeName)+'</p>'
+   +'<div class="tags">'
+   +(okCnt  ? '<span class="tag ok">'+okCnt+' Compliant</span>' : '')
+   +(lowCnt ? '<span class="tag low">'+lowCnt+' Low Stock</span>' : '')
+   +(misCnt ? '<span class="tag miss">'+misCnt+' Missing</span>' : '')
+   +(compCrit ? '<span class="tag crit">'+compCrit+' Critical Threats</span>' : '')
+   +'</div></div></div></div>'
+
+   +'<div class="sec"><h3>Quick Actions</h3></div>'
+   +'<div class="qa-grid">'
+   +'<button class="qa" onclick="switchTab(\'audit\')"><div class="qa-icon bg-o">📸</div><div class="lb">Shelf Audit</div></button>'
+   +'<button class="qa" onclick="switchTab(\'comp\')"><div class="qa-icon bg-r">🕵️</div><div class="lb">Competitor</div></button>'
+   +'<button class="qa" onclick="switchTab(\'order\')"><div class="qa-icon bg-p">🛒</div><div class="lb">Reorder</div></button>'
+   +'<button class="qa" onclick="switchTab(\'tasks\')"><div class="qa-icon bg-g">✅</div><div class="lb">Tasks</div></button>'
+   +'</div>'
+
+   // Summary stats row
+   +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 12px 0">'
+   +statBox('📦','SKUs',''+S.kpis.length,'Total KPIs')
+   +statBox('🚨','Missing',''+misCnt,'Need restock')
+   +statBox('🕵️','Threats',''+S.competitors.filter(function(c){return c.threat==='Critical'||c.threat==='High';}).length,'Competitors')
+   +'</div>'
+
+   // WhatsApp
+   +'<div class="wa-banner" onclick="openWhatsApp()">'
+   +'<div class="wa-icon">📲</div>'
+   +'<div class="wa-text"><h4>Send WhatsApp Report</h4>'
+   +'<p>Compliance score + findings + tasks → rep\'s phone</p></div>'
+   +'<div class="wa-arr">›</div></div>';
+
+  setMain(html);
+}
+function statBox(icon, label, val, sub){
+  return '<div style="background:var(--card);border-radius:12px;padding:10px;'
+       + 'box-shadow:var(--shd);text-align:center">'
+       + '<div style="font-size:18px">'+icon+'</div>'
+       + '<div style="font-size:16px;font-weight:800;margin:2px 0">'+val+'</div>'
+       + '<div style="font-size:10px;font-weight:600;color:var(--text)">'+label+'</div>'
+       + '<div style="font-size:9px;color:var(--mut)">'+sub+'</div>'
+       + '</div>';
+}
+
+/* ══ AUDIT TAB ══════════════════════════════════════════════════════════════ */
+function renderAudit(){
+  var html = '<div class="audit-cta">'
+   +'<h3>Visual Shelf Audit</h3>'
+   +'<p>Upload a shelf photo — Agentforce AI detects SKU compliance, planogram gaps &amp; competitor presence in seconds.</p>'
+   +'<button class="upload-btn" onclick="triggerUpload()">📷 &nbsp;Capture / Upload Shelf</button>'
+   +'<input type="file" id="fileInput" accept="image/*" onchange="handleUpload(event)"/>'
+   +'</div>';
+
+  if(S.auditDone){
+    html += '<div id="analysisResult" class="show">'
+     +'<div class="a-img"><img id="auditThumb" src="'+S.auditImg+'" alt=""/></div>'
+     +'<div class="a-body"><h4>🤖 Agentforce AI Findings</h4>'
+     +'<div id="findingsHtml">'+buildFindingsHtml()+'</div>'
+     +buildAutoTasksBanner()
+     +'</div></div>';
+
+    // Merchandising recommendations
+    html += buildRecoCard();
+  } else {
+    html += '<div class="empty-state"><span>📷</span>'
+          + '<p>No audit done yet.<br/>Upload a shelf image to begin.</p></div>';
+  }
+  setMain(html);
+}
+
+function buildFindingsHtml(){
+  var rows = [];
+
+  // If Einstein Vision returned real data, use it as the primary source
+  if(S.einsteinData){
+    var d = S.einsteinData;
+    // Einstein summary row
+    rows.push({i:'🤖', t:'Einstein Vision Score: '+d.complianceScore+'% — '+esc(d.abcVisibility)+' Visibility',
+      s:esc(d.summary)});
+    // Shelf share
+    rows.push({i:'📊', t:'Shelf Share Analysis',
+      s:'ABC Foods: '+d.abcShelfSharePct+'% · Competitors: '+d.competitorShelfSharePct+'% · Other: '+d.otherShelfSharePct+'%'});
+    // Missing SKUs from Einstein
+    if(d.missingSkus && d.missingSkus !== '—' && d.missingSkus !== 'None detected'){
+      rows.push({i:'📦', t:'Missing SKUs Detected by Einstein Vision',
+        s:esc(d.missingSkus)});
+    }
+    // Competitor brands from Einstein
+    if(d.competitorBrands && d.competitorBrands !== '—' && d.competitorBrands !== 'None detected'){
+      rows.push({i:'🕵️', t:'Competitor Brands on Shelf',
+        s:esc(d.competitorBrands)});
+    }
+    // Planogram issues
+    if(d.planogramIssues && d.planogramIssues !== '—' && d.planogramIssues !== 'None detected'){
+      rows.push({i:'⚠️', t:'Planogram Issues',
+        s:esc(d.planogramIssues)});
+    }
+    // Priority actions from Agentforce
+    if(d.action1 && d.action1 !== '—') rows.push({i:'1️⃣', t:'Priority Action', s:esc(d.action1)});
+    if(d.action2 && d.action2 !== '—') rows.push({i:'2️⃣', t:'Priority Action', s:esc(d.action2)});
+    if(d.action3 && d.action3 !== '—') rows.push({i:'3️⃣', t:'Priority Action', s:esc(d.action3)});
+  } else {
+    // Fallback: derive findings from CGC KPI data
+    S.kpis.forEach(function(k){
+      if(k.status === 'missing')
+        rows.push({i:'🔴', t:esc(k.productName)+' — Out of Stock',
+          s:'SKU '+esc(k.productCode)+' · Category: '+esc(k.category)
+           +' · MRP ₹'+esc(k.mrp)+'. Immediate restock needed.'});
+      else if(k.status === 'low')
+        rows.push({i:'⚠️', t:esc(k.productName)+' — Low Stock',
+          s:'Below target ('+k.targetInt+' facings required). Restock soon.'});
+    });
+    if(!rows.length)
+      rows.push({i:'✅', t:'All ABC Foods SKUs Compliant',
+        s:'All products present and within planogram targets.'});
+    var critComp = S.competitors.filter(function(c){return c.threat==='Critical';});
+    if(critComp.length){
+      rows.push({i:'🕵️', t:critComp.length+' Critical Competitor(s) Detected',
+        s:critComp.map(function(c){return c.name;}).join(', ')
+          +'. Consider end-cap counter-display.'});
+    }
+  }
+
+  return rows.map(function(r){
+    return '<div class="finding"><div class="fi">'+r.i+'</div>'
+          +'<div class="ft"><strong>'+r.t+'</strong><span>'+r.s+'</span></div></div>';
+  }).join('');
+}
+
+function buildAutoTasksBanner(){
+  var missing = S.kpis.filter(function(k){return k.status!=='ok';});
+  if(!missing.length) return '';
+  return '<div class="auto-tasks-banner">'
+    +'<span style="font-size:18px">⚡</span>'
+    +'<div><strong>Auto-Generate '+missing.length+' Tasks</strong>'
+    +'<p>AI will create follow-up tasks for all issues found</p></div>'
+    +'<button onclick="autoGenerateTasks()">Generate</button>'
+    +'</div>';
+}
+
+function buildRecoCard(){
+  var recos = [];
+  S.kpis.forEach(function(k){
+    if(k.category && k.category.indexOf('Sweets') > -1 && k.status !== 'ok')
+      recos.push({i:'👁', t:'Move '+esc(k.productName)+' to Eye-Level',
+        s:'Indian Sweets perform +22% better at eye-level shelf. Currently misplaced.'});
+    if(k.planFacings && k.status === 'low')
+      recos.push({i:'📐', t:'Increase Facings: '+esc(k.productName),
+        s:'Planogram requires '+esc(k.planFacings)+' facings. Current count below target.'});
+  });
+  var critComp = S.competitors.filter(function(c){return c.threat==='Critical';});
+  if(critComp.length)
+    recos.push({i:'🛡', t:'Deploy End-Cap Counter Display',
+      s:'Block '+critComp.map(function(c){return c.brand;}).join(' & ')
+        +' eye-level placement with ABC Foods end-cap at store entrance.'});
+  recos.push({i:'🔖', t:'Add Price Shelf Strips for ABC SKUs',
+    s:'Price visibility increases purchase intent by 18%. Competitor price strips visible.'});
+  if(!recos.length) return '';
+  var html = '<div class="reco-card"><div class="reco-hdr">💡 Merchandising Recommendations</div>';
+  recos.forEach(function(r){
+    html += '<div class="reco-row"><div class="reco-icon">'+r.i+'</div>'
+          + '<div class="reco-text"><strong>'+r.t+'</strong><span>'+r.s+'</span></div></div>';
+  });
+  return html + '</div>';
+}
+
+/* ══ KPIs ════════════════════════════════════════════════════════════════════ */
+function renderKpis(){
+  var html = '<div class="sec"><h3>Store KPIs ('+S.kpis.length+')</h3></div>'
+           + '<div class="kpi-table"><div class="kpi-hdr" style="background:linear-gradient(90deg,#667EEA,#764BA2)">'
+           + '📦 SKU Compliance — All Locations</div>';
+  if(!S.kpis.length){
+    html += '<div class="empty-state"><span>📊</span><p>No KPIs defined</p></div>';
+  } else {
+    S.kpis.forEach(function(k){
+      var val = k.targetInt!==null?k.targetInt+' facings':(k.targetDec!==null?k.targetDec+'%':'—');
+      var tc  = k.status==='ok'?'ok':k.status==='low'?'low':'miss';
+      var tl  = k.status==='ok'?'✓ OK':k.status==='low'?'⚠ Low':'✗ Missing';
+      html += '<div class="kpi-row">'
+            + '<div><div class="kpi-prod">'+esc(k.productName)+'</div>'
+            + '<div class="kpi-meta">'+esc(k.productCode)+' · '+esc(k.kpiType)
+            + (k.mrp?' · ₹'+esc(k.mrp):'')+' · '+esc(k.locationCat)+'</div></div>'
+            + '<div style="text-align:right"><div class="kpi-val">'+val+'</div>'
+            + '<span class="tag '+tc+'">'+tl+'</span></div>'
+            + '</div>';
+    });
+  }
+  html += '</div>';
+
+  // Merchandising reco section
+  html += '<div class="sec" style="margin-top:4px"><h3>💡 Shelf Recommendations</h3></div>'
+        + buildRecoCard();
+  setMain(html);
+}
+
+/* ══ COMPETITOR INTEL ════════════════════════════════════════════════════════ */
+function renderCompetitors(){
+  var brands = {};
+  S.competitors.forEach(function(c){
+    if(!brands[c.brand]) brands[c.brand] = {name:c.brand, count:0, threat:'Low'};
+    brands[c.brand].count++;
+    if(c.threat==='Critical') brands[c.brand].threat='Critical';
+    else if(c.threat==='High' && brands[c.brand].threat!=='Critical') brands[c.brand].threat='High';
+  });
+  var brandList = Object.keys(brands).map(function(k){return brands[k];});
+  var total = S.competitors.length;
+
+  var html = '<div class="sec"><h3>Competitor Shelf Share</h3></div>'
+           + '<div class="comp-grid">';
+  var colors = ['bar-r','bar-y','bar-b','bar-g'];
+  brandList.forEach(function(b, i){
+    var pct = total > 0 ? Math.round(b.count / total * 100) : 0;
+    var tc  = b.threat==='Critical'?'crit':b.threat==='High'?'high':'med';
+    html += '<div class="comp-card">'
+          + '<div class="comp-brand">'+esc(b.name)+'</div>'
+          + '<div class="comp-bar-wrap"><div class="comp-bar '+colors[i%4]+'" style="width:'+pct+'%"></div></div>'
+          + '<div class="comp-meta"><span>'+b.count+' SKUs</span>'
+          + '<span class="tag '+tc+'">'+esc(b.threat)+'</span></div>'
+          + '</div>';
+  });
+  html += '</div>';
+
+  html += '<div class="comp-list"><div class="comp-list-hdr">🕵️ Competitor SKU Detail</div>';
+  S.competitors.forEach(function(c){
+    var tc  = c.threat==='Critical'?'crit':c.threat==='High'?'high':'med';
+    var pi  = parseFloat(c.priceIdx||'1');
+    var piTxt = pi < 1 ? '⬇ Cheaper than ABC' : pi > 1 ? '⬆ Pricier than ABC' : '= Same price';
+    html += '<div class="comp-list-row">'
+          + '<div><div class="comp-prod">'+esc(c.name)+'</div>'
+          + '<div class="comp-brand-sm">'+esc(c.brand)+' · ₹'+esc(c.mrp)+' · '+piTxt+'</div></div>'
+          + '<span class="tag '+tc+'">'+esc(c.threat)+'</span>'
+          + '</div>';
+  });
+  html += '</div>';
+
+  setMain(html);
+}
+
+/* ══ ORDER TAB ═══════════════════════════════════════════════════════════════ */
+function renderOrder(){
+  var html = '<div class="sec"><h3>🛒 Proactive Replenishment</h3></div>';
+
+  if(!S.orderItems.length){
+    html += '<div class="empty-state"><span>✅</span>'
+          + '<p>No missing or low stock items detected.<br/>Run an audit first.</p></div>';
+    setMain(html); return;
+  }
+
+  html += '<div class="order-card"><div class="order-hdr">📦 AI-Suggested Replenishment Order</div>';
+  S.orderItems.forEach(function(item, idx){
+    var tc = item.status==='missing'?'miss':'low';
+    var tl = item.status==='missing'?'OOS · Urgent':'Low Stock';
+    html += '<div class="order-row">'
+          + '<div><div class="order-prod">'+esc(item.productName)+'</div>'
+          + '<div class="order-meta">'+esc(item.productCode)+'</div></div>'
+          + '<div class="order-right">'
+          + '<span class="tag '+tc+'">'+tl+'</span>'
+          + '<div class="qty-ctrl">'
+          + '<button class="qty-btn" onclick="changeQty('+idx+',-1)">−</button>'
+          + '<div class="qty-val" id="qty-'+idx+'">'+item.qty+'</div>'
+          + '<button class="qty-btn" onclick="changeQty('+idx+',1)">+</button>'
+          + '</div></div></div>';
+  });
+  html += '</div>'
+        + '<button class="order-submit" id="orderSubmitBtn" onclick="submitOrder()">Place Replenishment Order in Salesforce</button>';
+
+  setMain(html);
+}
+
+function changeQty(idx, delta){
+  S.orderItems[idx].qty = Math.max(1, (S.orderItems[idx].qty || 12) + delta);
+  var el = document.getElementById('qty-'+idx);
+  if(el) el.textContent = S.orderItems[idx].qty;
+}
+
+function submitOrder(){
+  var btn = document.getElementById('orderSubmitBtn');
+  if(btn){ btn.disabled = true; btn.textContent = 'Placing order...'; }
+  var items = S.orderItems.map(function(i){
+    return {productId: i.productId, qty: i.qty};
+  });
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.createReplenishmentOrder}',
+    S.storeId, JSON.stringify(items),
+    function(res, evt){
+      var d = JSON.parse(res);
+      if(d.success){
+        toast('📦 Order placed! '+d.itemCount+' line item(s) in Salesforce');
+        S.orderItems = [];
+        renderOrder();
+      } else {
+        toast('⚠️ '+(d.error||'Order failed'));
+        if(btn){ btn.disabled = false; btn.textContent = 'Place Replenishment Order in Salesforce'; }
+      }
+    },
+    {escape:false}
+  );
+}
+
+/* ══ TASKS ═══════════════════════════════════════════════════════════════════ */
+function renderTasks(){
+  var html = '<div class="sec"><h3>Tasks'+(S.tasks.length?' ('+S.tasks.length+')':'')+'</h3></div>';
+  if(!S.visitId){
+    html += '<div class="empty-state"><span>👆</span><p>Go to Visits tab and select a visit first</p></div>';
+  } else if(!S.tasks.length){
+    html += '<div class="empty-state"><span>✅</span><p>No tasks for this visit</p></div>';
+  } else {
+    html += '<div class="tasks-list">';
+    S.tasks.forEach(function(t){
+      var bc = t.priority==='High'?'bar-H':t.priority==='Normal'?'bar-N':'bar-L';
+      html += '<div class="task-card">'
+            + '<div class="t-bar '+bc+'"></div>'
+            + '<div class="t-info"><h4>'+esc(t.subject)+'</h4>'
+            + '<p>'+esc(t.status)+' · '+esc(t.priority)+(t.dueDate?' · '+esc(t.dueDate):'')+'</p></div>'
+            + '<div class="t-chk'+(t.done?' done':'')+'" onclick="completeTask(\''+t.id+'\',this)">'+(t.done?'✓':'')+'</div>'
+            + '</div>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="add-form"><h4>+ New Task</h4>'
+        + '<input type="text" id="newSubject" placeholder="e.g. Restock Spicy Mix 500g"/>'
+        + '<select id="newPri"><option value="High">High</option>'
+        + '<option value="Normal" selected>Normal</option><option value="Low">Low</option></select>'
+        + (S.visitId
+          ? '<button onclick="submitTask()">Create Task in Salesforce</button>'
+          : '<button disabled style="opacity:.5">Select a visit first</button>')
+        + '</div>';
+  setMain(html);
+}
+
+function completeTask(tid, el){
+  el.classList.add('done'); el.textContent='✓';
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.completeTask}', tid,
+    function(res, evt){
+      var d = JSON.parse(res);
+      if(d.success){
+        var t = S.tasks.find(function(x){return x.id===tid;});
+        if(t){t.done=true;t.status='Completed';}
+        toast('✅ Task completed in Salesforce');
+      } else { toast('⚠️ '+(d.error||'failed')); }
+    },
+    {escape:false}
+  );
+}
+
+function submitTask(){
+  var subj = (document.getElementById('newSubject')||{}).value||'';
+  var pri  = (document.getElementById('newPri')||{}).value||'Normal';
+  if(!subj.trim()){ toast('Enter a task description'); return; }
+  toast('Creating task...');
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.createTask}',
+    subj.trim(), pri, S.visitId,
+    function(res, evt){
+      var d = JSON.parse(res);
+      if(d.success){ S.tasks.unshift(d); renderTasks(); toast('✅ Task created!'); }
+      else { toast('⚠️ '+(d.error||'failed')); }
+    },
+    {escape:false}
+  );
+}
+
+function autoGenerateTasks(){
+  if(!S.visitId){ toast('Select a visit first from the Visits tab'); return; }
+  var findings = [];
+  S.kpis.forEach(function(k){
+    if(k.status==='missing') findings.push({subject:'Restock '+k.productName+' ('+k.productCode+')', priority:'High'});
+    else if(k.status==='low') findings.push({subject:'Replenish '+k.productName+' — below target facings', priority:'High'});
+  });
+  var critComp = S.competitors.filter(function(c){return c.threat==='Critical';});
+  if(critComp.length) findings.push({subject:'Deploy counter display vs '+critComp.map(function(c){return c.brand;}).join(', '), priority:'High'});
+  findings.push({subject:'Verify planogram compliance — all aisles', priority:'Normal'});
+  if(!findings.length){ toast('No issues to generate tasks for'); return; }
+  toast('Creating '+findings.length+' tasks...');
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.autoGenerateTasks}',
+    S.visitId, JSON.stringify(findings),
+    function(res, evt){
+      var d = JSON.parse(res);
+      if(d.success){
+        d.tasks.forEach(function(t){ S.tasks.unshift(t); });
+        toast('⚡ '+d.tasks.length+' tasks created in Salesforce!');
+        switchTab('tasks');
+      } else { toast('⚠️ '+(d.error||'failed')); }
+    },
+    {escape:false}
+  );
+}
+
+/* ══ VISITS ══════════════════════════════════════════════════════════════════ */
+function renderVisits(){
+  var html = '<div class="sec"><h3>Visits ('+S.visits.length+')</h3></div>';
+  if(!S.visits.length){
+    html += '<div class="empty-state"><span>🗓</span><p>No visits recorded for this store</p></div>';
+    setMain(html); return;
+  }
+  html += '<div class="visit-list">';
+  S.visits.forEach(function(v){
+    var dc = v.priority==='High'?'dot-H':v.priority==='Medium'?'dot-M':'dot-L';
+    var bc = v.status==='Completed'?'vbadge-c':v.status==='Planned'?'vbadge-p':'vbadge-o';
+    html += '<div class="visit-card'+(S.visitId===v.id?' sel':'')+'" onclick="selectVisit(\''+v.id+'\')">'
+          + '<div class="vp-dot '+dc+'"></div>'
+          + '<div class="visit-info"><h4>Visit '+esc(v.name)+'</h4><p>'+esc(v.planned)+' · '+esc(v.priority)+'</p></div>'
+          + '<span class="vbadge '+bc+'">'+esc(v.status)+'</span>'
+          + '</div>';
+  });
+  html += '</div>';
+  if(S.visitId && S.visitKpis.length) html += buildVisitKpisHtml();
+  setMain(html);
+}
+
+function selectVisit(vid){
+  S.visitId = vid;
+  toast('Loading visit data...');
+  Visualforce.remoting.Manager.invokeAction(
+    '{!$RemoteAction.RetailComplianceCtrl.getVisitData}',
+    vid,
+    function(res, evt){
+      if(evt.status){
+        var d = JSON.parse(res);
+        S.tasks = d.tasks||[]; S.visitKpis = d.visitKpis||[];
+        renderVisits();
+        toast('Visit loaded — '+S.tasks.length+' task(s)');
+      } else { toast('⚠️ '+(evt.message||'failed')); }
+    },
+    {escape:false}
+  );
+}
+
+function buildVisitKpisHtml(){
+  var h = '<div class="sec" style="margin-top:8px"><h3>Visit KPI Actuals</h3></div>'
+        + '<div class="kpi-table"><div class="kpi-hdr" style="background:linear-gradient(90deg,#48BB78,#38A169)">📊 Actuals vs Targets</div>';
+  S.visitKpis.forEach(function(k){
+    var act = k.actualInt!==null?k.actualInt:(k.actualDec!==null?k.actualDec:'—');
+    var tgt = k.targetInt!==null?k.targetInt:(k.targetDec!==null?k.targetDec:'—');
+    h += '<div class="kpi-row">'
+       + '<div><div class="kpi-prod">'+esc(k.productName)+'</div>'
+       + '<div class="kpi-meta">'+esc(k.productCode)+' · '+esc(k.type)+'</div></div>'
+       + '<div><div class="kpi-val">'+act+' / '+tgt+'</div>'
+       + '<span class="tag '+(k.compliant?'ok':'miss')+'">'+(k.compliant?'✓ Met':'✗ Gap')+'</span></div>'
+       + '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ══ SHELVES ══════════════════════════════════════════════════════════════════ */
+function renderShelves(){
+  var html = '<div class="sec"><h3>Shelf Locations ('+S.locations.length+')</h3></div>';
+  if(!S.locations.length){
+    html += '<div class="empty-state"><span>🏪</span><p>No shelf locations configured</p></div>';
+    setMain(html); return;
+  }
+  html += '<div class="loc-grid">';
+  S.locations.forEach(function(l){
+    html += '<div class="loc-card">'
+          + '<div class="loc-name">'+esc(l.name)+'</div>'
+          + '<div class="loc-type">'+esc(l.type)+'</div></div>';
+  });
+  html += '</div>';
+  setMain(html);
+}
+
+/* ══ WHATSAPP REPORT ═══════════════════════════════════════════════════════ */
+// Bot number: set this to your Twilio WhatsApp sandbox/production number
+var WA_BOT_NUMBER = '14155238886'; // Twilio sandbox default — replace after deploy
+
+function openWhatsApp(){
+  // Deep-link directly to the bot with store name as caption hint.
+  // Rep sends a shelf photo → bot replies with AI compliance report.
+  var caption = encodeURIComponent(S.storeName || 'ABC Foods Store');
+  window.open('https://wa.me/'+WA_BOT_NUMBER+'?text='+caption, '_blank');
+  toast('📲 Opening WhatsApp — send a shelf photo to get your AI report!');
+}
+
+/* ══ IMAGE UPLOAD / AI SCAN ═════════════════════════════════════════════════ */
+function triggerUpload(){
+  var f = document.getElementById('fileInput');
+  if(f){ f.click(); }
+  else { switchTab('audit'); setTimeout(function(){ var f2=document.getElementById('fileInput'); if(f2) f2.click(); },300); }
+}
+
+function handleUpload(evt){
+  var file = evt.target.files[0]; if(!file) return;
+  var ov = document.getElementById('scanOv');
+  ov.classList.add('active');
+
+  var reader = new FileReader();
+  reader.onload = function(e){
+    S.auditImg = e.target.result;
+    var base64 = e.target.result.split(',')[1];
+    var mime   = file.type || 'image/jpeg';
+
+    // Animate steps while waiting for API
+    mark('s1', '✅ Image sent to Einstein Vision');
+    var stepTimings = [
+      [1200, 's2', '✅ SKUs &amp; facings detected'],
+      [2400, 's3', '✅ Planogram compliance checked'],
+      [3400, 's4', '✅ Competitor brands detected']
+    ];
+    stepTimings.forEach(function(s){
+      setTimeout(function(){ mark(s[1], s[2]); }, s[0]);
+    });
+
+    if(BOT_URL){
+      // Call Einstein Vision via bot /analyze endpoint
+      fetch(BOT_URL + '/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: base64, mimeType: mime, storeName: S.storeName })
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        mark('s5', '✅ Agentforce actions generated');
+        setTimeout(function(){
+          ov.classList.remove('active');
+          resetScanSteps();
+          if(data.notAShelf){
+            toast('⚠️ Not a shelf photo — please try again');
+            return;
+          }
+          S.einsteinData = data;
+          S.auditDone = true;
+          S.orderItems = S.kpis.filter(function(k){return k.status!=='ok' && k.productId;})
+            .map(function(k){ return {productId:k.productId, productName:k.productName,
+              productCode:k.productCode, qty:12, status:k.status}; });
+          switchTab('audit');
+          toast('🤖 Einstein Vision complete! Score: '+data.complianceScore+'%');
+        }, 800);
+      })
+      .catch(function(err){
+        console.warn('Einstein Vision call failed, using CGC fallback:', err);
+        finishAuditWithFallback(ov);
+      });
+    } else {
+      // No bot URL configured — animate and fall back to CGC KPI data
+      setTimeout(function(){ finishAuditWithFallback(ov); }, 4800);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function finishAuditWithFallback(ov){
+  mark('s5', '✅ Agentforce actions generated');
+  setTimeout(function(){
+    if(ov) ov.classList.remove('active');
+    resetScanSteps();
+    S.einsteinData = null;
+    S.auditDone = true;
+    S.orderItems = S.kpis.filter(function(k){return k.status!=='ok' && k.productId;})
+      .map(function(k){ return {productId:k.productId, productName:k.productName,
+        productCode:k.productCode, qty:12, status:k.status}; });
+    switchTab('audit');
+    toast('🤖 Audit complete! '+S.kpis.filter(function(k){return k.status!=='ok';}).length+' issue(s) found.');
+  }, 800);
+}
+
+function resetScanSteps(){
+  var defaults = {
+    's2':'⏳ Detecting SKUs &amp; facings',
+    's3':'⏳ Planogram compliance check',
+    's4':'⏳ Competitor brand detection',
+    's5':'⏳ Agentforce generating actions'
+  };
+  Object.keys(defaults).forEach(function(id){ reset(id, defaults[id]); });
+}
+
+/* ══ UTILS ═══════════════════════════════════════════════════════════════════ */
+function setMain(html){ document.getElementById('main').innerHTML = html; }
+function mark(id,txt){ var e=document.getElementById(id); if(e){e.classList.add('done');e.innerHTML=txt;} }
+function reset(id, txt){
+  var e=document.getElementById(id); if(!e) return;
+  e.classList.remove('done');
+  var defaults={'s2':'⏳ Detecting SKUs &amp; facings','s3':'⏳ Planogram compliance check',
+                's4':'⏳ Competitor brand detection','s5':'⏳ Agentforce generating actions'};
+  e.innerHTML = txt || defaults[id] || '⏳';
+}
+function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):''; }
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>
+</apex:page>

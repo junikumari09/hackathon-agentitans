@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/ravishankar/Desktop/Agentforce hackathon/hackathon/data"
+    ],
+    "allow": [
+      "Bash(sf apex:*)"
+    ]
+  }
+}
